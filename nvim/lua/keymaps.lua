@@ -12,12 +12,3 @@ keymap("n", "<leader>o", function()
     vim.cmd.update()
     vim.cmd.source()
 end)
-
-keymap("n", "<leader>e", "<CMD>Oil<CR>")
-keymap("n", "<leader>f", function() vim.lsp.buf.format() end)
-
-local pick = require("mini.pick")
-
-keymap("n", "<leader>p", function() pick.builtin.files() end)
-keymap("n", "<leader>h", function() pick.builtin.help() end)
-keymap("n", "<leader>g", function() pick.builtin.grep_live() end)

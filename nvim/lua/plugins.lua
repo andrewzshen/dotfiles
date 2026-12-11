@@ -81,7 +81,18 @@ require("markview").setup({
     },
 })
 
-require("image").setup()
+-- require("image").setup()
 
 vim.g.lean_config = { mappings = true }
 vim.api.nvim_set_hl(0, '@lsp.type.comment', {})
+
+local keymap = vim.g.keymap
+
+keymap("n", "<leader>e", "<CMD>Oil<CR>")
+keymap("n", "<leader>f", function() vim.lsp.buf.format() end)
+
+local pick = require("mini.pick")
+
+keymap("n", "<leader>p", function() pick.builtin.files() end)
+keymap("n", "<leader>h", function() pick.builtin.help() end)
+keymap("n", "<leader>g", function() pick.builtin.grep_live() end)
